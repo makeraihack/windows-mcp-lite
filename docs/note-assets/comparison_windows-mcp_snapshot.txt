@@ -1,0 +1,117 @@
+
+    Cursor Position: (763, 789)
+Visible Displays: 0:\\.\DISPLAY1 (0,0,1920,1080) primary
+
+    Active Desktop:
+    Name
+---------
+Desktop 1
+
+    All Desktops:
+    Name
+---------
+Desktop 1
+Desktop 2
+
+    Focused Window:
+    Name      Depth  Status      Width    Height    Handle
+------  -------  --------  -------  --------  --------
+電卓           21  Normal        336       541   2033790
+
+    Opened Windows:
+    Name                                              Depth  Status       Width    Height    Handle
+----------------------------------------------  -------  ---------  -------  --------  --------
+Windows PowerShell                                    0  Normal        1129       635    264080
+コマンド パレット                                             2  Normal         800       480    197792
+Excel                                                 8  Maximized     1936      1048    264762
+Claude                                               14  Normal        1216       808    657360
+ProcessGraph および他 1 ページ - 個人 - Microsoft​ Edge       18  Maximized     1936      1048    199406
+ダウンロード - エクスプローラー                                    19  Normal        1400       710    920308
+
+
+    UI Tree:
+    desktop
+    ├── window "電卓"
+    │   ├── (253,49) ボタン "電卓 の最小化"  [action: click]
+    │   ├── (299,49) ボタン "電卓 を最大化する"  [action: click]
+    │   ├── (345,49) ボタン "電卓 を閉じる"  [action: click]
+    │   ├── (72,89) button "ナビゲーションを開く"  [action: click]
+    │   ├── (344,89) button "履歴のポップアップを開く"  [action: click]
+    │   ├── group "メモリ コントロール"
+    │   │   ├── (181,227) button "メモリ加算"  [action: click]
+    │   │   ├── (233,227) button "メモリ減算"  [action: click]
+    │   │   └── (285,227) button "メモリ保存"  [action: click]
+    │   ├── group "ディスプレイ コントロール"
+    │   │   ├── (90,270) button "%"  [action: click]
+    │   │   ├── (169,270) button "入力のクリア"  [action: click]
+    │   │   ├── (247,270) button "クリア"  [action: click]
+    │   │   └── (326,270) button "バックスペース"  [action: click]
+    │   ├── group "標準関数"
+    │   │   ├── (90,323) button "逆数"  [action: click]
+    │   │   ├── (169,323) button "2 乗"  [action: click]
+    │   │   └── (247,323) button "平方根算出"  [action: click]
+    │   ├── group "標準演算子"
+    │   │   ├── (326,323) button "除算"  [action: click]
+    │   │   ├── (326,376) button "乗算"  [action: click]
+    │   │   ├── (326,429) button "マイナス"  [action: click]
+    │   │   ├── (326,482) button "プラス"  [action: click]
+    │   │   └── (326,535) button "等号"  [action: click]
+    │   ├── group "数字パッド"
+    │   │   ├── (169,535) button "0"  [action: click]
+    │   │   ├── (90,482) button "1"  [action: click]
+    │   │   ├── (169,482) button "2"  [action: click]
+    │   │   ├── (248,482) button "3"  [action: click]
+    │   │   ├── (90,429) button "4"  [action: click]
+    │   │   ├── (169,429) button "5"  [action: click]
+    │   │   ├── (248,429) button "6"  [action: click]
+    │   │   ├── (90,376) button "7"  [action: click]
+    │   │   ├── (169,376) button "8"  [action: click]
+    │   │   ├── (248,376) button "9"  [action: click]
+    │   │   └── (248,535) button "小数点"  [action: click]
+    │   ├── (90,535) button "正負"  [action: click]
+    │   └── (162,89) button "常に手前に表示"  [action: click]
+    ├── window ""
+    ├── window "設定"
+    ├── window ""
+    ├── window ""
+    ├── window ""
+    ├── window "Internal Console Management Window"
+    ├── window ""
+    ├── window ""
+    ├── window "タスク バー"
+    │   └── ウィンドウ "タスク バー"
+    │       ├── (82,1056) button "ウィジェット 36°C くもりのち晴れ"  [action: click]  [toggle:off]
+    │       ├── (496,1056) button "スタート"  [action: click]  [toggle:off]
+    │       ├── (713,1056) button "検索 - マルサシュロック, マルタ"  [action: click]
+    │       ├── (631,1056) button "検索"  [action: click]  [toggle:off]
+    │       ├── (765,1056) button "タスク ビュー"  [action: click]  [toggle:off]
+    │       ├── (809,1056) button "Copilot 固定済み"  [action: click]
+    │       ├── (853,1056) button "Microsoft Teams 固定済み"  [action: click]
+    │       ├── (897,1056) button "エクスプローラー - 1 個の実行中ウィンドウ 固定済み"  [action: click]
+    │       ├── (941,1056) button "Microsoft Edge - 1 個の実行中ウィンドウ 固定済み"  [action: click]
+    │       ├── (985,1056) button "Microsoft Store 固定済み"  [action: click]
+    │       ├── (1029,1056) button "Discord 固定済み"  [action: click]
+    │       ├── (1073,1056) button "Google Password Manager 固定済み"  [action: click]
+    │       ├── (1117,1056) button "PowerToys 固定済み"  [action: click]
+    │       ├── (1161,1056) button "Visual Studio Code 固定済み"  [action: click]
+    │       ├── (1205,1056) button "Cursor 固定済み"  [action: click]
+    │       ├── (1249,1056) button "Claude - 1 個の実行中ウィンドウ 固定済み"  [action: click]
+    │       ├── (1293,1056) button "ChatGPT 固定済み"  [action: click]
+    │       ├── (1337,1056) button "ターミナル - 1 個の実行中ウィンドウ"  [action: click]
+    │       ├── (1381,1056) button "Excel - 1 個の実行中ウィンドウ"  [action: click]
+    │       ├── (1425,1056) button "電卓 - 1 個の実行中ウィンドウ"  [action: click]
+    │       ├── (1695,1056) button "非表示のアイコンを表示する 隠れているインジケーターを表示します"  [action: click]
+    │       ├── (1815,1056) button "OneDrive - 個人用
+バックアップされ、同期されます"  [action: click]
+    │       ├── (1759,1056) button "トレイ入力インジケーター 右クリックして IME オプションを開きます"  [action: click]
+    │       ├── (1789,1056) button "ネットワーク ネットワーク 3
+インターネット アクセス"  [action: click]
+    │       ├── (1817,1056) button "ボリューム BenQ EX2710S (NVIDIA High Definition Audio): 100%"  [action: click]
+    │       ├── (1869,1056) button "時計 19:35
+‎2026/‎08/‎03"  [action: click]
+    │       └── (1914,1056) button "デスクトップを表示する デスクトップの表示"  [action: click]
+    ├── window ""
+    ├── window ""
+    ├── window ""
+    ├── window ""
+    └── window "Windows 入力エクスペリエンス"
