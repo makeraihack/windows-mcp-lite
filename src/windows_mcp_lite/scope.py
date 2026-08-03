@@ -27,6 +27,13 @@ def find_window(desktop: Desktop, window_name: str | None) -> Window:
         for window in windows:
             if needle in (window.name or "").lower():
                 return window
+        # モーダルダイアログ表示中のウィンドウはCanMaximize=Falseとなり、windows-mcp本体の
+        # get_windows()の「CanMinimizeかつCanMaximizeのみ通す」フィルタで列挙から落ちる。
+        # 本体のSnapshotはget_active_window()のフォアグラウンド・フォールバックで同じ状況を
+        # 救済しているため、liteの名前検索でも同じ経路で救済する(2026-08-04に実測で原因特定)。
+        active = desktop.get_active_window(windows=windows)
+        if active is not None and needle in (active.name or "").lower():
+            return active
         open_titles = ", ".join(w.name for w in windows if w.name) or "(なし)"
         raise WindowNotFoundError(
             f'"{window_name}" に一致するウィンドウが見つかりません。開いているウィンドウ: {open_titles}'
