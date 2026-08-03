@@ -34,21 +34,34 @@ Claude Code等のAIエージェント運用において、Windows操作MCPサー
 
 - Python + fastmcp によるstdio起動のMCPサーバー1本（`windows-mcp-lite`）
 - windows-mcpをpipパッケージとして依存に追加し、内部の`Desktop`クラス等をimportして再利用
-- 4つのMCPツール（詳細は下表）
-  - `PeekWindow`: ウィンドウの存在確認・特定テキストの表示有無確認（真偽値のみ）
-  - `ReadWindow`: 対象ウィンドウ（既定: アクティブウィンドウ）のみをスコープにした圧縮フォーマットのテキスト一覧
-  - `LocateElement`: ラベル/テキスト一致した要素の座標のみを返す
-  - `Screenshot`: 既存windows-mcpのScreenshotツールと同等の機能（そのまま移植）
+- 10個のMCPツール（詳細は下表）
+  - 状態確認・情報取得系
+    - `PeekWindow`: ウィンドウの存在確認・特定テキストの表示有無確認（真偽値のみ）
+    - `ReadWindow`: 対象ウィンドウ（既定: アクティブウィンドウ）のみをスコープにした圧縮フォーマットのテキスト一覧
+    - `LocateElement`: ラベル/テキスト一致した要素の座標のみを返す
+    - `Screenshot`: 既存windows-mcpのScreenshotツールと同等の機能（そのまま移植）
+  - 画面操作の中核（2026-08-03追加、下記「方針転換」参照）
+    - `Click` / `Type` / `Scroll` / `Move`（ドラッグ含む）/ `Shortcut` / `App`（launch/launch_executable/resize/switch）
+    - いずれもwindows-mcpの`Desktop`クラスの同名メソッド（click/type/scroll/move/drag/shortcut/app）をそのまま呼ぶ薄いラッパー。UI Automation連携部分は再実装しない
+    - windows-mcp独自の数値ラベル参照（`label`パラメータ、直前のSnapshot呼び出しに依存）は非対応。座標`[x, y]`のみで操作する（`ReadWindow`/`LocateElement`の出力と直接組み合わせる設計）
 - 圧縮フォーマット（ツリー描画記号の廃止、定型文言の省略、座標の既定省略）
 - 実測に基づくトークン削減効果の再検証
 - オーケストレーター自身の運用（Claude Code等）をwindows-mcpからwindows-mcp-liteへ切り替える導線
 - OSS公開の可否検討（要確認事項。公開する場合のみ配布・告知ステップを実行）
 
+## 方針転換（2026-08-03）
+
+当初は「状態確認・情報取得系の軽量化に特化し、操作系ツールは windows-mcp と併用する」方針だったが、ユーザーから「MCPサーバーを1本化したい。note公開時の訴求力の観点でもその方が良い」との要望を受け方針転換。画面操作の中核（Click/Type/Scroll/Move/Shortcut/App）をwindows-mcpから移植し、windows-mcpの実質的な完全代替を目指す。
+
+一本化の範囲はユーザーと相談の上、以下のように線引きした:
+- **含める**: 画面を見て操作するエージェント向けの主要ユースケースを1本のMCPでカバーする最小十分な操作系（Click/Type/Scroll/Move/Shortcut/App）
+- **含めない**: `FileSystem`/`Registry`/`PowerShell`/`Process`/`Clipboard`/`Notification`/`MultiSelect`/`MultiEdit`/`Scrape`/`DisplayInventory`/`Wait`/`WaitFor`。これらはClaude Code自体のBash/PowerShell/Readツール等と機能が重複するため対象外とした
+
 ## スコープに含まないもの（Not What）
 
 - UI Automation連携（COM/WinRT操作）の再実装・改修（windows-mcpの実装をそのまま利用する）
 - windows-mcp本体のフォーク・独自パッチ配布
-- クリック・キー入力等の操作系ツール（`Click`, `Type`等）の再実装（本プロジェクトは「状態確認・情報取得系」の軽量化に特化する。操作系が別途必要になった場合は既存windows-mcpをそのまま併用する想定で、本プロジェクトのスコープには含めない）
+- 上記「方針転換」で対象外とした周辺ツール（FileSystem/Registry/PowerShell/Process/Clipboard/Notification/MultiSelect/MultiEdit/Scrape/DisplayInventory/Wait/WaitFor）
 - Windows以外のOS対応
 - GUI設定画面・常駐アプリ化（純粋なMCPサーバーであり、stdio起動のCLI/パッケージとして完結させる）
 - 一般ユーザー向けの機能制限差別化・有料プラン（内部ツールとしての性格が強いため。詳細は「収益化・公開導線について」を参照）
@@ -83,11 +96,12 @@ Claude Code等のAIエージェント運用において、Windows操作MCPサー
 6. **`LocateElement`の実装**: スコープ限定ツリー取得を流用し、ラベル/テキスト一致した要素の座標のみを返す。
 7. **`Screenshot`の実装**: 既存windows-mcpのScreenshotツールをそのまま移植する。
 8. **MCPサーバー登録・実機動作確認**: Claude Codeにuser scopeで登録し、実際のアプリ（電卓等）で動作確認を行う。あわせてトークン削減効果を実測し直し、事前検証の数値（54%/44%減）と一致するか確認する。
+9. **操作系6ツールの実装**（2026-08-03追加、「方針転換」参照）: `Click`/`Type`/`Scroll`/`Move`/`Shortcut`/`App`をwindows-mcpの`Desktop`クラスのメソッドをそのまま呼ぶ薄いラッパーとして実装する。`scripts/smoke_test.py`を10ツール全対応に拡張し、電卓での実クリック（7+3=）・専用フィクスチャファイルでのType/Shortcut・App(launch_executable/switch)を実機検証する。
 
 ### フェーズ2: 運用移行
 
-9. **Claude Code設定切替**: `claude mcp add windows-mcp-lite --scope user -- ...`でMCPサーバーとして登録し、既存windows-mcpとの使い分け（または置き換え）方針を決める。既存windows-mcpの操作系ツール（Click/Type等）は引き続き必要なため、完全な置き換えではなく併用になる見込み（要確認事項）。
-10. **効果検証結果の記録**: 実運用でのトークン消費量の変化を記録し、processgraphカード（`a6ce715`）やメモリファイルに反映する。
+10. **Claude Code設定切替**: `claude mcp add windows-mcp-lite --scope user -- ...`でMCPサーバーとして登録する。操作系ツールを一本化したため、windows-mcp-liteのみで画面確認・操作の主要ユースケースを完結できる（windows-mcpは`FileSystem`/`Registry`等の周辺ツールが必要な場合のみ併用）。
+11. **効果検証結果の記録**: 実運用でのトークン消費量の変化を記録し、processgraphカード（`a6ce715`）やメモリファイルに反映する。
 
 ### フェーズ3: 公開準備（OSS公開する場合のみ）
 
@@ -109,15 +123,20 @@ Claude Code等のAIエージェント運用において、Windows操作MCPサー
 
 ### リスク
 
-- windows-mcpの内部クラス・メソッドはpublic APIとして安定性が保証されていない可能性がある（フォークではなくimport利用のため、破壊的変更の影響を直接受ける）。
+- windows-mcpの内部クラス・メソッドはpublic APIとして安定性が保証されていない可能性がある（フォークではなくimport利用のため、破壊的変更の影響を直接受ける）。操作系6ツール追加によりこの依存面積はさらに広がった（`Desktop.click/type/scroll/move/drag/shortcut/app`）。
 - `PeekWindow`/`LocateElement`/`ReadWindow`でツリー取得ロジックを共有する設計にするため、共有ロジックのバグが複数ツールに波及するリスクがある。テストでカバーする。
 - 内部ツールとしての性格が強く、公開判断（フェーズ3・4）が先延ばしになりやすい。フェーズ1・2（実装・運用移行）を先に完了させ、公開判断は分離して進める。
+
+### 既知の制約・デバッグで判明した事実
+
+- **電卓の計算結果表示欄はUI Automationツリーに現れない**: windows-mcp標準フォーマットでも同様のため、windows-mcp-lite固有の問題ではない。実機検証ではフォーカス状態の変化＋スクリーンショット目視で代替確認した。
+- **Windows 11パッケージ版Notepadは、同一ファイルパスを`taskkill /F`で強制終了した直後に同じパスで再度開くと、ウィンドウがUI Automationの列挙で検出できなくなることがある**（実機で再現・原因特定済み）。自動テストでは実行のたびに一意なファイル名を使うことで回避した。実運用でアプリを強制終了して同じパスで再度開く場合は同様の注意が必要。
+- windows-mcpの`vdm/core.py`は`VirtualDesktopManager`(COMオブジェクト)を`threading.local()`でスレッドごとにキャッシュしている。非同期実行下でツール呼び出しが異なるスレッドにディスパッチされる場合、この設計が予期せぬ挙動の一因になりうることをデバッグ中に確認した（今回の不具合の直接原因ではなかったが、将来同種の問題が起きた場合の手がかりとして記録）。
 
 ### 未決事項（要確認）
 
 - **OSS公開の可否**: 断定しない。開発者自身の内部ツールとしての利用が主目的であり、収益化は必須ではない可能性が高いが、他の開発者にも有用な可能性があるためOSS公開自体は検討に値する。フェーズ3着手前に判断する。
 - **収益化の要否**: 現時点では不要と想定するが、OSS公開する場合はtoken-recovery-notifier同様の投げ銭導線（GitHub Sponsors等）を検討してもよい。断定せず、公開判断と合わせて検討する。
-- **windows-mcpとの併用/置き換え関係**: 操作系ツール（Click/Type等）は本プロジェクトのスコープ外のため、windows-mcp-lite導入後も既存windows-mcpとの併用になる見込み。完全代替ではなく「状態確認・情報取得系のみ軽量版に置き換える」形になる想定で良いか、運用移行フェーズで確認する。
 - **ツール構成4分割の最終判断**: 上記「ツール構成についての検討」の通り、実装コストが低ければ`LocateElement`を`ReadWindow`のオプションに統合する可能性を残す。
 - **windows-mcp本体のライセンス確認**: MIT想定だが、pipパッケージとしてimportして再利用する場合のライセンス整合性（特にOSS公開する場合）を実装着手時に確認する。
 
