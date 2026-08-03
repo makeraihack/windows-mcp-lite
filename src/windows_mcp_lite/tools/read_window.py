@@ -22,6 +22,11 @@ def register(mcp, *, desktop: Desktop) -> None:
             idempotentHint=True,
             openWorldHint=False,
         ),
+        # windows-mcpのVirtualDesktopManagerがCOMオブジェクトをスレッドローカルに
+        # キャッシュしており、fastmcpの既定(run_in_thread=True)だとツール呼び出し毎に
+        # 別スレッドへディスパッチされるため、新規ウィンドウの検出が不安定になることを
+        # 実機で確認した。全ツールで単一スレッド実行に固定して回避する。
+        run_in_thread=False,
     )
     def read_window(window_name: str | None = None, include_coords: bool = False) -> str:
         try:

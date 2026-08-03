@@ -30,6 +30,7 @@ def register(mcp, *, desktop: Desktop) -> None:
             idempotentHint=True,
             openWorldHint=False,
         ),
+        run_in_thread=False,  # 理由はread_window.py参照(スレッドローカルCOM state対策)
     )
     def locate_element(label: str, window_name: str | None = None) -> str:
         try:

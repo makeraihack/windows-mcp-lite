@@ -20,6 +20,7 @@ def register(mcp, *, desktop: Desktop) -> None:
             idempotentHint=False,
             openWorldHint=False,
         ),
+        run_in_thread=False,  # 理由はread_window.py参照(スレッドローカルCOM state対策)
     )
     def type_text(
         text: str,

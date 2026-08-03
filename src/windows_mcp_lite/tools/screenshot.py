@@ -17,6 +17,7 @@ def register(mcp, *, desktop: Desktop) -> None:
             idempotentHint=True,
             openWorldHint=False,
         ),
+        run_in_thread=False,  # 理由はread_window.py参照(スレッドローカルCOM state対策)
     )
     def screenshot(use_annotation: bool | str = False, display: list[int] | None = None):
         capture_result = capture_desktop_state(

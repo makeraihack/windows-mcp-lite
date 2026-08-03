@@ -28,6 +28,7 @@ def register(mcp, *, desktop: Desktop) -> None:
             idempotentHint=True,
             openWorldHint=False,
         ),
+        run_in_thread=False,  # 理由はread_window.py参照(スレッドローカルCOM state対策)
     )
     def peek_window(window_name: str | None = None, contains_text: str | None = None) -> str:
         try:
