@@ -22,7 +22,7 @@ windows-mcp-liteはこの課題に絞った軽量な代替です。対象ウィ�
 - `ReadWindow` — 対象ウィンドウのUIツリーをコンパクトなテキストで取得
 - `PeekWindow` — ウィンドウの存在確認、または特定テキストの有無だけを真偽値で取得（`ReadWindow`より軽量）
 - `LocateElement` — 名前などから要素を検索し座標を取得
-- `Screenshot` — スクリーンショットを取得
+- `Screenshot` — スクリーンショットを取得（既定はデスクトップ全体。`window_name`を指定すると、そのウィンドウの領域だけを切り出す。タスクバーや背景の他ウィンドウ・無関係な情報を写り込ませたくない場合はこちらを使う）
 
 **操作系**
 - `Click` / `Type` / `Scroll` / `Move` — 座標を指定して操作（`ReadWindow`/`LocateElement`で得た座標を使う）

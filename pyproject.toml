@@ -1,7 +1,7 @@
 [project]
 name = "windows-mcp-lite"
-version = "0.1.0"
-description = "Token-light companion MCP server for windows-mcp: window-scoped, compact-format read-only tools."
+version = "0.2.0"
+description = "Token-light Windows MCP server with window-scoped inspection, screenshots, and core desktop controls."
 requires-python = ">=3.12"
 dependencies = [
     "fastmcp>=3.0",

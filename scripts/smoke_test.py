@@ -113,6 +113,36 @@ async def run_checks() -> None:
             _fail("Screenshot should return an image part")
         print(f"OK  Screenshot: {len(images[0].data)} bytes")
 
+        window_screenshot_result = await client.call_tool("Screenshot", {"window_name": "電卓"})
+        window_images = [
+            c for c in window_screenshot_result.content if getattr(c, "type", None) == "image"
+        ]
+        if not window_images:
+            _fail("Screenshot(window_name) should return an image part")
+        window_text_parts = [
+            c.text for c in window_screenshot_result.content if getattr(c, "type", None) == "text"
+        ]
+        window_text = window_text_parts[0] if window_text_parts else ""
+        if 'window: "電卓"' not in window_text:
+            _fail(f"Screenshot(window_name) metadata should mention the window name:\n{window_text}")
+        if len(window_images[0].data) >= len(images[0].data):
+            _fail(
+                "Screenshot(window_name) image should be smaller than a full-desktop screenshot "
+                f"(window={len(window_images[0].data)} bytes, desktop={len(images[0].data)} bytes)"
+            )
+        print(
+            f"OK  Screenshot(window_name): {len(window_images[0].data)} bytes, scoped to 電卓 "
+            f"(desktop was {len(images[0].data)} bytes)"
+        )
+
+        missing_screenshot = await call("Screenshot", window_name="存在しないXYZ123")
+        if "見つかりません" not in missing_screenshot:
+            _fail(
+                "Screenshot(window_name) should report a not-found error for a missing window:\n"
+                f"{missing_screenshot}"
+            )
+        print("OK  Screenshot(window_name): correctly reports missing window")
+
         # --- 操作系（電卓で 7 + 3 = を実際に押し、表示を確認） ---
         loc_7 = _extract_loc(locate_7)
         loc_plus = _extract_loc(await call("LocateElement", label="プラス", window_name="電卓"))
